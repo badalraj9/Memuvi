@@ -1,6 +1,35 @@
 # Build Plan — Engram v2 (testable chunks)
 
+## README evidence and demo pass — 2026-12-12
+
+{OWNER REQUEST AND FILE PLAN 2026-12-12 — owner requested a front-page latency table without invented blanks, a visible test-package count, Memuvi repository links, relocation of historical README content into docs/, and an approximately 20-second demo GIF. README.md owns the visible updates; docs/README-HISTORY.md receives the existing historical section; docs/BUILD-PLAN.md records source/method limits and verification. Proposed docs/assets/memuvi-demo.gif is pending the owner's answer about a labeled scripted MCP demonstration versus a real assistant recording; there is no recording in the tree. No source implementation, package rename, local Go build/benchmark/test/cache, commit or push is part of this pass. Existing v2-defer decision and unrelated untracked docs/index.html are preserved.}
+
+{VALIDATED 2026-12-12 — README latency table placed directly after the measured-footprint section; unknown 1M recall is explicitly Not measured and hardware/path limitations are stated instead of placeholders or invented values. Dated 20-package full-suite claim exposed. All front-page GitHub repository links use badalraj9/Memuvi; naming-transition paragraph retained. Historical section moved intact to docs/README-HISTORY.md, with its relative release-guide link rebased; the obsolete front-page history note is removed. UTF-8/no-NUL, local Markdown/image target existence, balanced fences, section ordering, no-placeholder checks, and git diff --check PASS. Existing uncommitted v2 decision preserved and unrelated docs/index.html left untouched. Demo GIF remains pending the owner's answer to the scripted-versus-recording question. No Go build, test, benchmark, dependency install, cache, store, commit or push performed.}
+
+### README latency evidence — 2026-12-12
+
+The front-page table deliberately distinguishes measurement paths and machines instead of describing them as one local-holder benchmark.
+
+- Local recall source: the 2026-09-29 Q3 BENCH entry below records 10K = 0.43 ms and 100K = 31.6 ms on the P6 feedback-secondary path. CPU context is i5-12450H from the preceding P4/H7 records and the original README. RAM and exact OS version were not retained. `internal/query/bench_test.go` calls `Recall` directly over an opened truth store and rebuilt index, with a selective querysubject fixture, threshold 0, and budget 10. It excludes RPC/MCP and times the benchmark loop after fixture setup. These reported ms/op values are not p99. Local raw benchmark stdout is not retained here. There is no measured 1M recall result; the older ~0.3s number is explicitly an extrapolation and is not used as a measurement.
+- Write source: owner-supplied Linux CI transcript in this chat, successful `TestM7_WriteCostFlat` run lasting 313.68 seconds. CPU/RAM and exact hosted-runner image are not identified in that transcript. `internal/truth/m7_m8b_test.go` times input construction + direct store Append + Sync, excludes intake/index overhead, and invokes value-log GC between legs. Each leg adds records to reach the stated total (1K, then 9K, 90K, 900K timed writes). The front page rounds the total p99 to three decimal milliseconds. The original samples are copied below; component percentiles are separate distributions and must not be added. These historical diagnostics do not certify the final v0.1.0 artifact or a full-stack emit p99.
+
+```text
+M7: total=1000 leg=1000 p99=576.76us
+M7 diagnostics: total=1000 append_path_p99=74.31us sync_p99=527.934us
+M7: total=10000 leg=9000 p99=632.123us
+M7 diagnostics: total=10000 append_path_p99=74.901us sync_p99=583.407us
+M7: total=100000 leg=90000 p99=830.772us
+M7 diagnostics: total=100000 append_path_p99=72.937us sync_p99=733.609us
+M7: total=1000000 leg=900000 p99=769.826us
+M7 diagnostics: total=1000000 append_path_p99=77.397us sync_p99=679.295us
+--- PASS: TestM7_WriteCostFlat (313.68s)
+```
+
+The values above preserve the owner-pasted numeric results, with the microsecond symbol normalized to `us`; not a fresh benchmark run. The later 2026-12-05 M7 gate revision below remains authoritative for the current test's assertions. The visible 20-package test claim is the dated 2026-12-02 CHECK OUTPUT result, not a newly executed test suite. A filesystem-only check on 2026-12-12 also found 20 directories containing Go test files; this corroborates package layout, not test success.
+
 ## Memuvi presentation transition — 2026-12-06
+
+{OWNER DECISION 2026-12-06 — "we will do that in v2": defer the full Engram-to-Memuvi naming transition to the next product v2 release. This release keeps the presentation name Memuvi with the existing Engram npm packages, executable commands, setup text, configuration and memory paths. The v2 naming/migration implementation needs a separate per-file plan; exact new package names and compatibility behavior remain undecided. This refers to the owner's future product release, not a retroactive change to the historical "Engram v2" specification title. No rename, migration, commit, push, or publication is requested by this decision record.}
 
 {OWNER DECISION AND APPROVED FILE PLAN 2026-12-06 — owner selected Memuvi after reviewing the Engram naming collision, explicitly limited the work to presentation ("we wont change deep anyway"), and approved the four-file plan with "go on". README.md owns the new public presentation, current install/setup guide, architecture overview, evidence, and collapsible verbatim historical README. docs/assets/memuvi-logo.png is the new generated wordmark/banner. docs/RELEASING.md owns the current publication/naming note with prior guide preserved. docs/BUILD-PLAN.md records this decision, scope, generation provenance, and validation.}
 
